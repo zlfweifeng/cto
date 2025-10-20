@@ -1,0 +1,47 @@
+<% const pageTitle = '设置'; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="card" style="max-width:720px;margin:20px auto;">
+  <h2 class="title">个人资料</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="post" class="stack">
+    <div>
+      <label>用户名</label>
+      <div class="input" style="opacity:0.7"><%= values.username %></div>
+    </div>
+    <div>
+      <label>显示名称</label>
+      <input class="input" type="text" name="display_name" value="<%= values.display_name || '' %>" />
+    </div>
+    <div>
+      <label>头像链接</label>
+      <input class="input" type="url" name="avatar_url" value="<%= values.avatar_url || '' %>" placeholder="https://..." />
+    </div>
+    <div>
+      <label>个人简介</label>
+      <textarea class="input" name="bio"><%= values.bio || '' %></textarea>
+    </div>
+
+    <hr />
+    <h3 class="title" style="font-size:18px">修改密码</h3>
+    <div class="grid cols-2">
+      <div>
+        <label>新密码</label>
+        <input class="input" type="password" name="password" />
+      </div>
+      <div>
+        <label>确认新密码</label>
+        <input class="input" type="password" name="password_confirm" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">保存</button>
+      <a class="btn" href="/u/<%= values.username %>">返回</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/base_end') %>

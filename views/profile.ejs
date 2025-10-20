@@ -1,0 +1,63 @@
+<% const pageTitle = (user.display_name || user.username) + ' 的个人中心'; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="stack" style="max-width:900px;margin:0 auto;">
+  <div class="card">
+    <div class="hstack">
+      <% if (user.avatar_url) { %>
+        <img class="avatar" src="<%= user.avatar_url %>" alt="avatar" style="width:56px;height:56px"/>
+      <% } else { %>
+        <div class="avatar" style="width:56px;height:56px"></div>
+      <% } %>
+      <div class="space">
+        <div class="title" style="margin:0"><%= user.display_name %> <span class="small">@<%= user.username %></span></div>
+        <div class="small">加入时间：<%= new Date(user.created_at).toLocaleDateString('zh-CN') %></div>
+      </div>
+      <% if (isSelf) { %>
+        <a class="btn" href="/settings">编辑资料</a>
+      <% } %>
+    </div>
+    <% if (user.bio) { %>
+      <hr />
+      <div style="white-space:pre-wrap"><%= user.bio %></div>
+    <% } %>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <div class="header">
+        <div class="title">TA 的帖子</div>
+      </div>
+      <div class="stack">
+        <% if (posts.length === 0) { %>
+          <div class="small">暂无帖子</div>
+        <% } %>
+        <% posts.forEach(p => { %>
+          <div class="post-item">
+            <div class="post-title"><a href="/posts/<%= p.id %>"><%= p.title %></a></div>
+            <div class="meta"><%= new Date(p.created_at).toLocaleString('zh-CN') %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="header">
+        <div class="title">最近评论</div>
+      </div>
+      <div class="stack">
+        <% if (comments.length === 0) { %>
+          <div class="small">暂无评论</div>
+        <% } %>
+        <% comments.forEach(c => { %>
+          <div class="post-item">
+            <div class="small">于《<a href="/posts/<%= c.post_id %>"><%= c.post_title %></a>》 · <%= new Date(c.created_at).toLocaleString('zh-CN') %></div>
+            <div style="margin-top:4px;white-space:pre-wrap"><%= c.content %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/base_end') %>

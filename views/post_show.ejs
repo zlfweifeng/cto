@@ -1,0 +1,67 @@
+<% const pageTitle = post.title; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="stack" style="max-width:800px;margin:0 auto;">
+  <div class="card">
+    <div class="hstack">
+      <% if (post.avatar_url) { %>
+        <img class="avatar" src="<%= post.avatar_url %>" alt="avatar"/>
+      <% } else { %>
+        <div class="avatar"></div>
+      <% } %>
+      <div>
+        <h1 class="title" style="margin:0 0 6px"><%= post.title %></h1>
+        <div class="meta">by <a href="/u/<%= post.username %>"><%= post.display_name %></a> · <%= new Date(post.created_at).toLocaleString('zh-CN') %></div>
+      </div>
+      <div class="space"></div>
+      <% if (currentUser && currentUser.id === post.user_id) { %>
+        <a class="btn" href="/posts/<%= post.id %>/edit">编辑</a>
+      <% } %>
+    </div>
+    <hr />
+    <div style="white-space:pre-wrap;line-height:1.8"><%= post.content %></div>
+  </div>
+
+  <div class="card">
+    <div class="header">
+      <div class="title">评论</div>
+      <div class="small"><%= comments.length %> 条</div>
+    </div>
+
+    <% if (currentUser) { %>
+      <form method="post" action="/posts/<%= post.id %>/comments" class="stack" style="margin-bottom:14px">
+        <textarea class="input" name="content" placeholder="友善发言，理性讨论" required></textarea>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">发表评论</button>
+        </div>
+      </form>
+    <% } else { %>
+      <div class="small">登录后可以发表评论 · <a href="/login">去登录</a></div>
+    <% } %>
+
+    <div class="stack">
+      <% comments.forEach(c => { %>
+        <div class="post-item">
+          <div class="hstack">
+            <% if (c.avatar_url) { %>
+              <img class="avatar" src="<%= c.avatar_url %>" alt="avatar"/>
+            <% } else { %>
+              <div class="avatar"></div>
+            <% } %>
+            <div class="space">
+              <div class="meta"><a href="/u/<%= c.username %>"><%= c.display_name %></a> · <%= new Date(c.created_at).toLocaleString('zh-CN') %></div>
+              <div style="white-space:pre-wrap;line-height:1.8;margin-top:6px"><%= c.content %></div>
+            </div>
+            <% if (currentUser && currentUser.id === c.user_id) { %>
+              <form method="post" action="/comments/<%= c.id %>/delete" onsubmit="return confirm('确定删除该评论？')">
+                <button class="btn danger" type="submit">删除</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/base_end') %>

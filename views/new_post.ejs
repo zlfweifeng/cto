@@ -1,0 +1,25 @@
+<% const pageTitle = '发帖'; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="card" style="max-width:720px;margin:20px auto;">
+  <h2 class="title">发表新帖子</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="post" action="/posts" class="stack">
+    <div>
+      <label>标题</label>
+      <input class="input" type="text" name="title" value="<%= (values && values.title) || '' %>" required />
+    </div>
+    <div>
+      <label>内容</label>
+      <textarea class="input" name="content" required><%= (values && values.content) || '' %></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">发布</button>
+      <a class="btn" href="/">取消</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/base_end') %>
