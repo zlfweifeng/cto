@@ -1,0 +1,28 @@
+<% const pageTitle = '编辑帖子'; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="card" style="max-width:720px;margin:20px auto;">
+  <h2 class="title">编辑帖子</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="post" action="/posts/<%= values.id %>/edit" class="stack">
+    <div>
+      <label>标题</label>
+      <input class="input" type="text" name="title" value="<%= values.title %>" required />
+    </div>
+    <div>
+      <label>内容</label>
+      <textarea class="input" name="content" required><%= values.content %></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">保存</button>
+      <form method="post" action="/posts/<%= values.id %>/delete" style="display:inline">
+        <button class="btn danger" type="submit" onclick="return confirm('确定删除该帖子？')">删除</button>
+      </form>
+      <a class="btn" href="/posts/<%= values.id %>">返回</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/base_end') %>

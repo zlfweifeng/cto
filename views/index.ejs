@@ -1,0 +1,34 @@
+<% const title = '最新帖子'; %>
+<%- include('partials/base_start', { pageTitle: '首页' }) %>
+<%- include('partials/header', { title: title }) %>
+
+<div class="stack">
+  <% if (posts.length === 0) { %>
+    <div class="card">还没有帖子，做第一个发帖的人吧！</div>
+  <% } %>
+  <div class="list">
+    <% posts.forEach(p => { %>
+      <div class="post-item">
+        <div class="hstack">
+          <% if (p.avatar_url) { %>
+            <img class="avatar" src="<%= p.avatar_url %>" alt="avatar"/>
+          <% } else { %>
+            <div class="avatar"></div>
+          <% } %>
+          <div>
+            <div class="post-title"><a href="/posts/<%= p.id %>"><%= p.title %></a></div>
+            <div class="meta">
+              by <a href="/u/<%= p.username %>"><%= p.display_name %></a> · <%= new Date(p.created_at).toLocaleString('zh-CN') %>
+            </div>
+          </div>
+          <div class="space"></div>
+          <% if (currentUser && currentUser.id === p.user_id) { %>
+            <a class="btn" href="/posts/<%= p.id %>/edit">编辑</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<%- include('partials/base_end') %>

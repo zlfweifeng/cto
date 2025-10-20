@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= siteName %><% if (typeof pageTitle !== 'undefined' && pageTitle) { %> · <%= pageTitle %><% } %></title>
+    <meta name="description" content="九州论坛 - 现代简约风格的游戏论坛" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <div class="brand-badge"></div>
+          <div class="brand-title">九州论坛</div>
+        </a>
+        <div class="actions">
+          <a class="btn" href="/">首页</a>
+          <a class="btn" href="/posts/new">发帖</a>
+          <% if (currentUser) { %>
+            <a class="btn" href="/u/<%= currentUser.username %>">个人中心</a>
+            <a class="btn" href="/settings">设置</a>
+            <form action="/logout" method="post" style="display:inline">
+              <button class="btn" type="submit">退出</button>
+            </form>
+          <% } else { %>
+            <a class="btn" href="/login">登录</a>
+            <a class="btn primary" href="/register">注册</a>
+          <% } %>
+        </div>
+      </div>
+    </nav>
+    <main class="container">
+      <%- body %>
+      <div class="footer small">© <%= new Date().getFullYear() %> 九州论坛 · 为玩家而生</div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<% const pageTitle = '注册'; %>
+<%- include('partials/base_start', { pageTitle }) %>
+
+<div class="card" style="max-width:520px;margin:20px auto;">
+  <h2 class="title">创建账号</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="post" class="stack">
+    <div>
+      <label>用户名</label>
+      <input class="input" type="text" name="username" required />
+    </div>
+    <div>
+      <label>显示名称</label>
+      <input class="input" type="text" name="display_name" placeholder="可选，默认与用户名相同" />
+    </div>
+    <div>
+      <label>密码</label>
+      <input class="input" type="password" name="password" required />
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">注册</button>
+      <div class="small">已有账号？<a href="/login">去登录</a></div>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/base_end') %>
