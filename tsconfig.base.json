@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "lib": ["ES2021", "DOM"],
+    "paths": {
+      "@shared/*": ["shared/src/*"],
+      "@server/*": ["server/src/*"],
+      "@client/*": ["client/src/*"],
+      "@infra/*": ["infra/src/*"],
+      "@shared": ["shared/src/index"],
+      "@server": ["server/src/index"],
+      "@client": ["client/src/index"],
+      "@infra": ["infra/src/index"]
+    }
+  },
+  "include": [],
+  "exclude": ["node_modules", "dist"]
+}
